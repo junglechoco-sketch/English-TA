@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# 오토조교 (AutoTA) — 기말 프로젝트 MVP
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+영어 학원 강사의 주간 학습 피드백 작성을 돕는 웹 앱입니다.  
+가상 학생 데이터(출결·과제·시험·강사 메모)를 기반으로 서버에서 OpenAI API를 호출해 학부모용 피드백 초안을 생성하고, 강사가 직접 수정·승인한 항목만 복사 또는 텍스트(`.txt`)로 내보낼 수 있습니다.
 
-Currently, two official plugins are available:
+## 주요 기능 (MVP 범위)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **반 선택 및 가상 학생 목록 로드**: `중등 심화 A반`, `고등 내신 B반` (각 5명, `src/data/mockClasses.json`)
+2. **학생별 주간 데이터 입력 폼**: 출결, 과제, 시험, 강사 메모(선택) 실시간 편집 및 샘플 초기화
+3. **OpenAI API 초안 생성**:
+   - 말투: 학부모용 정중한 존댓말
+   - 길이: 3~5문장
+   - 구성: 잘한 점 → 보완할 점 → 다음 주 목표
+   - 사실 엄수: 입력값 기반 작성 + 사실 반영 여부 체크 칩 표시
+4. **초안별 수정 · 다시 생성 · 승인**: 승인된 피드백만 개별 복사 및 일괄 내보내기 가능
+5. **서버 환경 변수 기반 API 키 보호**: `OPENAI_API_KEY`는 Node 서버에서만 사용되며 브라우저 번들에 포함되지 않습니다.
 
-## React Compiler
+## 실행 방법
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. 환경 변수 설정
+`.env.example`을 복사해 `.env` 파일을 만들고 OpenAI API 키를 입력하세요.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cp .env.example .env
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```env
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4o-mini
+```
+
+> API 키를 아직 설정하지 않은 경우, 화면 상단의 **API 키 없이 데모 모드로 체험** 버튼으로 전체 흐름(생성·수정·승인·내보내기)을 테스트할 수 있습니다.
+
+### 2. 개발 서버 실행
+```bash
+npm install
+npm run dev
+```
+
+### 3. 프로덕션 빌드 및 실행
+```bash
+npm run build
+npm start
+```
