@@ -1,0 +1,190 @@
+/* THE MASTER AUTO ASSISTANT · 1단계 관리 화면
+   기존 오토조교의 옵시디언 · 샴페인 골드 톤(index.css 변수)을 그대로 이어 씁니다. */
+
+.eta-center { min-height: 100vh; display: grid; place-items: center; padding: 24px; color: var(--text-secondary); }
+.eta-muted { color: var(--text-muted); }
+.eta-small { font-size: 0.82rem; }
+.eta-note { margin-top: 10px; }
+.eta-error { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger-border); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.9rem; }
+.eta-warn-text { color: var(--warning); }
+.eta-bad-text { color: var(--danger); }
+.eta-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.eta-block { width: 100%; justify-content: center; }
+.eta-link { background: none; border: 0; color: var(--gold-deep); font-weight: 600; cursor: pointer; padding: 4px 0; font-size: 0.88rem; }
+.eta-link:hover { text-decoration: underline; }
+.eta-left { margin-right: auto; }
+
+/* ── 헤더 · 메뉴 ── */
+.eta-header-inner { padding-bottom: 8px; }
+.eta-brand-title { font-size: 1.3rem; }
+.eta-user { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.eta-user-name { color: #f3e6c8; font-weight: 600; font-size: 0.92rem; }
+.eta-role { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(216, 175, 86, 0.18); color: #f3db98; font-size: 0.75rem; }
+.eta-nav { background: rgba(0, 0, 0, 0.18); }
+.eta-nav-inner { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.eta-nav-inner::-webkit-scrollbar { display: none; }
+.eta-nav-link { flex: none; color: #d9c9a8; text-decoration: none; font-weight: 600; font-size: 0.93rem; padding: 12px 14px; border-bottom: 2px solid transparent; min-height: 44px; display: inline-flex; align-items: center; }
+.eta-nav-link:hover { color: #fff3d6; }
+.eta-nav-link.is-active { color: #f7e4b2; border-bottom-color: var(--gold-bright); }
+.eta-nav-link:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
+
+.eta-main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 22px 20px 80px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ── 페이지 머리 ── */
+.eta-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.eta-page-title { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.4vw, 1.85rem); line-height: 1.15; color: var(--text-primary); margin: 0 0 4px; }
+.eta-page-head p { margin: 0; max-width: 70ch; font-size: 0.92rem; }
+.eta-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ── 카드 ── */
+.eta-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+.eta-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.eta-card-head h3 { margin: 0; font-size: 1.02rem; color: var(--text-primary); }
+.eta-wrap { flex-wrap: wrap; align-items: flex-start; }
+.eta-detail-title { margin: 4px 0 2px !important; font-size: 1.15rem !important; }
+.eta-toolbar { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
+.eta-empty { text-align: center; padding: 40px 20px; }
+.eta-empty-icon { width: 34px; height: 34px; color: var(--gold); }
+.eta-empty-line { color: var(--text-muted); padding: 14px 0; margin: 0; }
+.eta-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .eta-grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── KPI ── */
+.eta-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .eta-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .eta-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eta-kpi { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; border-top: 3px solid var(--gold-border); }
+.eta-kpi-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+.eta-kpi-value { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.eta-kpi-sub { font-size: 0.8rem; color: var(--text-secondary); }
+.kpi-ok { border-top-color: var(--approved); }
+.kpi-warn { border-top-color: var(--warning); }
+.kpi-bad { border-top-color: var(--danger); }
+.kpi-bad .eta-kpi-value { color: var(--danger); }
+
+/* ── 목록 ── */
+.eta-list { list-style: none; margin: 0; padding: 0; }
+.eta-scroll-list { max-height: 320px; overflow-y: auto; }
+.eta-list-row { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--bg-subtle); flex-wrap: wrap; }
+.eta-list-row:last-child { border-bottom: 0; }
+.eta-grow { flex: 1 1 180px; min-width: 0; }
+.eta-time { font-weight: 700; color: var(--gold-deep); font-variant-numeric: tabular-nums; width: 3.3em; }
+.eta-chip { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: var(--bg-subtle); color: var(--text-secondary); white-space: nowrap; margin-left: 4px; }
+.chip-ok { background: var(--approved-soft); color: var(--approved); }
+.chip-warn { background: var(--warning-soft); color: var(--warning); }
+.chip-bad { background: var(--danger-soft); color: var(--danger); }
+
+/* ── 날짜 · 세그먼트 ── */
+.eta-date-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.eta-date-nav input[type='date'] { min-height: 38px; }
+.eta-week { font-weight: 700; padding: 0 6px; white-space: nowrap; }
+.eta-seg { display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 2px; }
+.eta-seg-wrap { flex-wrap: wrap; }
+.eta-seg button { border: 0; background: none; padding: 8px 14px; border-radius: 9px; font-weight: 600; color: var(--text-secondary); cursor: pointer; min-height: 38px; }
+.eta-seg button.is-on { background: var(--obsidian); color: #f7e4b2; }
+.eta-class-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+.eta-class-tabs .class-tab { flex: none; min-height: 40px; }
+
+/* ── 입력 ── */
+.eta-main input:not([type='checkbox']):not([type='file']), .eta-main select, .eta-main textarea, .eta-auth-card input, .eta-modal input:not([type='checkbox']), .eta-modal select, .eta-modal textarea {
+  font: inherit; font-size: 16px; color: var(--text-primary); background: #fff; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 11px; min-height: 42px; width: 100%;
+}
+.eta-date-nav input, .eta-score-input input { width: auto !important; }
+.eta-main input:focus-visible, .eta-main select:focus-visible, .eta-main textarea:focus-visible, .eta-modal input:focus-visible, .eta-modal select:focus-visible, .eta-modal textarea:focus-visible, .eta-auth-card input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; border-color: var(--gold); }
+input:disabled { background: var(--bg-subtle) !important; color: var(--text-muted) !important; }
+input[aria-invalid='true'] { border-color: var(--danger) !important; background: var(--danger-soft) !important; }
+.eta-field { display: flex; flex-direction: column; gap: 5px; flex: 1 1 0; min-width: 0; }
+.eta-field-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+.eta-field-hint { font-size: 0.78rem; color: var(--text-muted); }
+.eta-form { display: flex; flex-direction: column; gap: 14px; }
+.eta-form-row { display: flex; gap: 12px; }
+@media (max-width: 520px) { .eta-form-row { flex-direction: column; } }
+.eta-form-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.eta-check { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; min-height: 36px; }
+.eta-check input { width: 18px; height: 18px; accent-color: var(--gold-deep); }
+.eta-filter-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.eta-search { max-width: 320px; }
+.eta-days { display: flex; gap: 6px; flex-wrap: wrap; }
+.eta-day { min-width: 44px; min-height: 40px; border: 1px solid var(--border-strong); background: #fff; border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--text-secondary); }
+.eta-day-wide { padding: 0 14px; }
+.eta-day.is-on { background: var(--obsidian); border-color: var(--gold); color: #f7e4b2; }
+.eta-confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; background: var(--warning-soft); border: 1px solid var(--warning-border); padding: 8px 12px; border-radius: var(--radius-sm); }
+
+/* ── 출결 · 숙제 체크 ── */
+.eta-att-list { list-style: none; margin: 0; padding: 0; }
+.eta-att-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--bg-subtle); }
+.eta-att-name { display: flex; flex-direction: column; }
+.eta-att-btns { display: flex; gap: 6px; }
+.eta-att-btn { min-width: 64px; min-height: 42px; border-radius: 10px; border: 1px solid var(--border-strong); background: #fff; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: background 0.12s; }
+.eta-att-btn:hover { background: var(--bg-cream); }
+.eta-att-btn.is-on.att-present, .eta-att-btn.is-on.hw-done { background: var(--approved); border-color: var(--approved); color: #fff; }
+.eta-att-btn.is-on.att-late, .eta-att-btn.is-on.hw-partial { background: var(--warning); border-color: var(--warning); color: #fff; }
+.eta-att-btn.is-on.att-absent, .eta-att-btn.is-on.hw-missing { background: var(--danger); border-color: var(--danger); color: #fff; }
+.eta-att-note { grid-column: 1 / -1; }
+@media (max-width: 520px) {
+  .eta-att-row { grid-template-columns: minmax(0, 1fr); }
+  .eta-att-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.eta-sticky-save { position: sticky; bottom: 0; margin: 12px -20px -18px; padding: 12px 20px; background: rgba(255, 253, 248, 0.96); border-top: 1px solid var(--border); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; backdrop-filter: blur(6px); }
+
+/* ── 단어 시험 점수 ── */
+.eta-mini-stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; padding: 10px 14px; background: var(--bg-cream); border-radius: var(--radius-sm); margin-bottom: 8px; }
+.eta-score-list { list-style: none; margin: 0; padding: 0; }
+.eta-score-row { display: grid; grid-template-columns: minmax(0, 1.2fr) auto 4.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--bg-subtle); border-radius: 8px; }
+.eta-score-row.is-below { background: var(--danger-soft); }
+.eta-score-row.is-passed { background: var(--approved-soft); }
+.eta-score-input { display: inline-flex; align-items: center; gap: 6px; }
+.eta-score-input input { width: 5.2em !important; text-align: right; }
+.eta-score-rate { text-align: right; font-weight: 600; }
+@media (max-width: 560px) {
+  .eta-score-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .eta-score-rate { text-align: left; }
+}
+
+/* ── 표 ── */
+.eta-table-scroll { overflow-x: auto; }
+.eta-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.eta-table th { text-align: left; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.eta-table td { padding: 10px; border-bottom: 1px solid var(--bg-subtle); vertical-align: middle; }
+.eta-table .r { text-align: right; font-variant-numeric: tabular-nums; }
+.eta-click { cursor: pointer; }
+.eta-click:hover td { background: var(--bg-cream); }
+.eta-click:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
+tr.is-hidden td { opacity: 0.55; }
+.eta-clip { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eta-hist th, .eta-hist td { text-align: center; white-space: pre-line; padding: 6px 8px; }
+.eta-hist .eta-sticky-col { text-align: left; position: sticky; left: 0; background: var(--bg-surface); white-space: nowrap; }
+.hist-present { color: var(--approved); }
+.hist-late { color: var(--warning); font-weight: 700; }
+.hist-absent { color: var(--danger); font-weight: 700; background: var(--danger-soft); }
+@media (max-width: 600px) {
+  .eta-stack thead { display: none; }
+  .eta-stack tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .eta-stack td { display: flow-root; border: 0; padding: 3px 0 3px 6.5em; text-align: left !important; }
+  .eta-stack td::before { content: attr(data-l); float: left; width: 6em; margin-left: -6.5em; color: var(--text-muted); font-size: 0.8rem; }
+  .eta-stack td:empty { display: none; }
+  .eta-clip { white-space: normal; max-width: none; }
+}
+
+/* ── 모달 ── */
+.eta-modal-backdrop { position: fixed; inset: 0; background: rgba(20, 14, 8, 0.55); display: grid; place-items: center; padding: 16px; z-index: 80; }
+.eta-modal { width: min(560px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px solid var(--gold-border); box-shadow: var(--shadow-md); padding: 20px 22px; }
+.eta-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.eta-modal-head h3 { margin: 0; font-family: var(--font-serif); font-size: 1.25rem; }
+.eta-modal .icon-close-btn { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); width: 36px; height: 36px; }
+
+/* ── 로그인 ── */
+.eta-auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(circle at 20% 0%, #3a2d1e 0%, #1a140e 55%); }
+.eta-auth-card { width: min(440px, 100%); background: var(--bg-surface); border-radius: 20px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--gold-border); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); }
+.eta-auth-card h2 { margin: 6px 0 0; font-size: 1.15rem; }
+.eta-auth-card p { margin: 0; }
+.eta-auth-brand { display: flex; gap: 12px; align-items: center; }
+.eta-auth-brand h1 { margin: 0; font-family: var(--font-serif); font-size: 1.4rem; }
+.eta-kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; color: var(--gold-deep); }
+
+/* ── 피드백 화면 연결 ── */
+.eta-feedback .main-content { padding: 0; max-width: none; }
+.eta-feedback-bar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eta-feedback-bar .api-status-pill { background: var(--obsidian); }
+.eta-toast-error { border-color: #f3a39b !important; }

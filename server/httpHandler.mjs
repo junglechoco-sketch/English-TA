@@ -5,6 +5,7 @@ import {
   generateWeeklyFeedback,
   getServerHealth,
 } from './feedbackService.mjs';
+import { handleV1 } from './api.mjs';
 
 function sendJson(res, statusCode, body) {
   res.statusCode = statusCode;
@@ -43,6 +44,11 @@ function readJsonBody(req) {
 
 export async function handleApiRequest(req, res) {
   const url = (req.url || '').split('?')[0];
+
+  // THE MASTER 1단계 API (로그인 · 학생 · 출결 · 단어 시험 · 숙제 · 대시보드)
+  if (url.startsWith('/api/v1/')) {
+    return handleV1(req, res);
+  }
 
   if (req.method === 'GET' && url === '/api/health') {
     sendJson(res, 200, {

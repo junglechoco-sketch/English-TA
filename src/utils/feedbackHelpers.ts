@@ -72,7 +72,7 @@ export function formatSingleApprovedFeedback(
   weekLabel: string
 ): string {
   const displayName = sanitizeDisplayName(student.name);
-  return `[${weekLabel} 주간 학습 피드백 - ${displayName} 학생]\n${draft.trim()}`;
+  return `[더 마스터 영어학원 · ${weekLabel} 주간 학습 리포트 - ${displayName} 학생]\n${draft.trim()}`;
 }
 
 export function formatApprovedBatchExport(
@@ -87,13 +87,13 @@ export function formatApprovedBatchExport(
     const item = feedbackMap[student.id];
     if (item && item.status === 'approved' && item.draft.trim()) {
       const displayName = sanitizeDisplayName(student.name);
-      approvedEntries.push(`■ ${displayName} 학생\n${item.draft.trim()}`);
+      approvedEntries.push(`◆ ${displayName} 학생\n${item.draft.trim()}`);
     } else {
       excludedNames.push(student.name);
     }
   }
 
-  const header = `========================================\n오토조교 주간 학습 피드백 (강사 승인본)\n반: ${classGroup.name} (${classGroup.level})\n기간: ${classGroup.weekLabel}\n승인 인원: ${approvedEntries.length} / ${students.length}명\n========================================`;
+  const header = `==================================================\nTHE MASTER ENGLISH ACADEMY · 더 마스터 영어학원\n오토조교 주간 학습 피드백 (강사 최종 승인본)\n반: ${classGroup.name} (${classGroup.level})\n기간: ${classGroup.weekLabel}\n승인 인원: ${approvedEntries.length} / ${students.length}명\n==================================================`;
 
   const body =
     approvedEntries.length > 0

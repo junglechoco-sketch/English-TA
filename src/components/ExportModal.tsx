@@ -50,7 +50,7 @@ export function ExportModal({
     if (approvedCount === 0) return;
     const datePart = getTodayDateStamp();
     const safeClassName = classGroup.name.replace(/\s+/g, '_');
-    downloadTextFile(`오토조교_피드백_${safeClassName}_${datePart}.txt`, text);
+    downloadTextFile(`더마스터영어학원_주간피드백_${safeClassName}_${datePart}.txt`, text);
     onNotify(`승인된 ${approvedCount}명의 피드백을 .txt 파일로 저장했습니다.`);
   };
 
@@ -59,11 +59,14 @@ export function ExportModal({
       <div className="modal-panel">
         <header className="modal-header">
           <div className="modal-title-group">
-            <ShieldCheckIcon className="modal-title-icon" />
+            <div className="modal-crest-badge" aria-hidden="true">
+              <ShieldCheckIcon className="modal-title-icon" />
+            </div>
             <div>
-              <h2 id="export-modal-title">승인된 피드백 내보내기</h2>
+              <span className="modal-eyebrow">THE MASTER ENGLISH ACADEMY</span>
+              <h2 id="export-modal-title">더 마스터 영어학원 · 승인 리포트 내보내기</h2>
               <p className="modal-subtitle">
-                강사가 최종 승인한 학생의 피드백만 복사·저장 대상에 포함됩니다.
+                강사 최종 승인이 완료된 학부모 전달용 피드백만 복사·저장 대상에 포함됩니다.
               </p>
             </div>
           </div>

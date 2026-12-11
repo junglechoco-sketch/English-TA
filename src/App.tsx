@@ -6,13 +6,13 @@ import {
   CheckIcon,
   CloseIcon,
   DownloadIcon,
-  PlusIcon,
+  MasterCrestIcon,
   RotateCcwIcon,
+  SealCheckIcon,
   ShieldCheckIcon,
   SparklesIcon,
 } from './components/Icons';
 import { StudentFeedbackCard } from './components/StudentFeedbackCard';
-import rawMockClasses from './data/mockClasses.json';
 import type {
   ClassGroup,
   FeedbackItemState,
@@ -22,8 +22,6 @@ import type {
 } from './types/feedback';
 
 type FilterTab = 'all' | 'pending' | 'approved';
-
-const INITIAL_CLASSES = rawMockClasses as ClassGroup[];
 
 function createInitialFeedbackState(): FeedbackItemState {
   return {
@@ -44,18 +42,27 @@ function buildInitialFeedbackMap(classes: ClassGroup[]): Record<string, Feedback
   return map;
 }
 
-function cloneInitialClasses(): ClassGroup[] {
-  return INITIAL_CLASSES.map((cls) => ({
+function cloneInitialClasses(source: ClassGroup[]): ClassGroup[] {
+  return source.map((cls) => ({
     ...cls,
     students: cls.students.map((s) => ({ ...s })),
   }));
 }
 
-export function App() {
-  const [classes, setClasses] = useState<ClassGroup[]>(() => cloneInitialClasses());
-  const [selectedClassId, setSelectedClassId] = useState<string>(INITIAL_CLASSES[0].id);
+interface AppProps {
+  /** 출결·숙제·단어 시험 기록에서 만든 주간 데이터 (THE MASTER 1단계 연결) */
+  initialClasses: ClassGroup[];
+  initialClassId?: string;
+}
+
+export function App({ initialClasses, initialClassId }: AppProps) {
+  const INITIAL_CLASSES = initialClasses;
+  const [classes, setClasses] = useState<ClassGroup[]>(() => cloneInitialClasses(initialClasses));
+  const [selectedClassId, setSelectedClassId] = useState<string>(
+    initialClassId && initialClasses.some((c) => c.id === initialClassId) ? initialClassId : initialClasses[0].id
+  );
   const [feedbackMap, setFeedbackMap] = useState<Record<string, FeedbackItemState>>(() =>
-    buildInitialFeedbackMap(INITIAL_CLASSES)
+    buildInitialFeedbackMap(initialClasses)
   );
   const [filterTab, setFilterTab] = useState<FilterTab>('all');
   const [isExportOpen, setIsExportOpen] = useState(false);
@@ -345,90 +352,86 @@ export function App() {
       return next;
     });
 
-    notify(`${originalClass.name} 샘플 데이터를 초기 상태로 되돌렸습니다.`);
-  }, [currentClass.students, notify, selectedClassId]);
+    notify(`${originalClass.name} 입력값을 출결·숙제·시험 기록 기준으로 되돌렸습니다.`);
+  }, [INITIAL_CLASSES, currentClass.students, notify, selectedClassId]);
 
-  const handleAddCustomStudent = useCallback(() => {
-    const nextIndex = currentClass.students.length + 1;
-    const prefix = selectedClassId === 'class-high-b' ? 'B' : 'A';
-    const newId = `stu-custom-${Date.now()}`;
-    const newStudent: StudentRecord = {
-      id: newId,
-      tempCode: `STD-${prefix}${String(nextIndex).padStart(2, '0')}`,
-      name: `신규학생${nextIndex} (가상)`,
-      attendance: '4회 중 4회 출석',
-      homework: '3개 중 3개 제출',
-      exam: '단어 시험 18/20, 문법 시험 85점',
-      teacherMemo: '',
-    };
 
-    setClasses((prev) =>
-      prev.map((cls) =>
-        cls.id === selectedClassId
-          ? { ...cls, students: [...cls.students, newStudent] }
-          : cls
-      )
-    );
-    setFeedbackMap((prev) => ({
-      ...prev,
-      [newId]: createInitialFeedbackState(),
-    }));
-    setFilterTab('all');
-    notify('새 가상 학생 입력 폼을 추가했습니다.');
-  }, [currentClass.students.length, notify, selectedClassId]);
+  const approvalRate = stats.total > 0 ? Math.round((stats.approved / stats.total) * 100) : 0;
 
   return (
-    <div className="app-shell">
-      {/* Top Navigation */}
-      <header className="top-header">
-        <div className="top-header-inner">
-          <div className="brand-block">
-            <div className="brand-logo" aria-hidden="true">
-              <SparklesIcon className="brand-logo-icon" />
+    <div className="eta-feedback">
+
+      <main className="main-content">
+        <div className="eta-feedback-bar">
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => setShowSpecPanel((v) => !v)}
+          >
+            <ShieldCheckIcon className="btn-icon" />
+            프롬프트 · 보안 기준
+          </button>
+          <div
+            className={`api-status-pill ${
+              demoMode ? 'api-status-demo' : health?.hasApiKey ? 'api-status-ok' : 'api-status-warn'
+            }`}
+            title="OpenAI API 키는 서버 환경 변수(.env)에만 저장되며 브라우저로 전달되지 않습니다."
+          >
+            <span className="status-dot" />
+            {demoMode
+              ? '데모 모드 활성'
+              : health?.hasApiKey
+                ? `OpenAI 서버 연결됨 (${health.model})`
+                : 'OpenAI API 키 미설정'}
+          </div>
+        </div>
+        {/* Luxury Academy Showcase Banner */}
+        <section className="academy-hero-card" aria-label="더 마스터 영어학원 주간 리포트 현황">
+          <div className="academy-hero-left">
+            <div className="academy-seal-emblem" aria-hidden="true">
+              <MasterCrestIcon className="academy-seal-icon" />
             </div>
             <div>
-              <div className="brand-title-row">
-                <h1 className="brand-title">오토조교</h1>
-                <span className="mvp-badge">기말 MVP · 주간 피드백 초안</span>
-              </div>
-              <p className="brand-subtitle">
-                AI가 사실 기반 초안을 만들고, 강사가 직접 수정·승인한 뒤 내보내는 학습 관리 도구
+              <span className="academy-hero-kicker">EXECUTIVE ACADEMIC REPORT · {currentClass.weekLabel}</span>
+              <h2 className="academy-hero-heading">
+                {currentClass.name} 주간 학습 피드백 데스크
+              </h2>
+              <p className="academy-hero-desc">
+                {currentClass.level} · {currentClass.schedule} · 출결, 과제, 시험 데이터 기반 맞춤 피드백
               </p>
             </div>
           </div>
 
-          <div className="header-controls">
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => setShowSpecPanel((v) => !v)}
-            >
-              <ShieldCheckIcon className="btn-icon" />
-              프롬프트 · 보안 기준
-            </button>
-
-            <div
-              className={`api-status-pill ${
-                demoMode
-                  ? 'api-status-demo'
-                  : health?.hasApiKey
-                    ? 'api-status-ok'
-                    : 'api-status-warn'
-              }`}
-              title="OpenAI API 키는 서버 환경 변수(.env)에만 저장되며 브라우저로 전달되지 않습니다."
-            >
-              <span className="status-dot" />
-              {demoMode
-                ? '데모 모드 활성'
-                : health?.hasApiKey
-                  ? `OpenAI 서버 연결됨 (${health.model})`
-                  : 'OpenAI API 키 미설정'}
+          <div className="academy-kpi-grid">
+            <div className="kpi-tile">
+              <span className="kpi-label">관리 학생</span>
+              <strong className="kpi-value">{stats.total}명</strong>
+            </div>
+            <div className="kpi-tile">
+              <span className="kpi-label">초안 작성</span>
+              <strong className="kpi-value">{stats.generated}명</strong>
+            </div>
+            <div className="kpi-tile kpi-tile-gold">
+              <span className="kpi-label">최종 승인</span>
+              <strong className="kpi-value">
+                <SealCheckIcon className="kpi-seal-icon" />
+                {stats.approved}명
+              </strong>
+            </div>
+            <div className="kpi-progress-tile">
+              <div className="kpi-progress-head">
+                <span className="kpi-label">승인 진행률</span>
+                <strong className="kpi-rate">{approvalRate}%</strong>
+              </div>
+              <div className="kpi-progress-track" aria-hidden="true">
+                <div
+                  className="kpi-progress-fill"
+                  style={{ width: `${approvalRate}%` }}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </header>
-
-      <main className="main-content">
+        </section>
         {/* API Key Setup Notice when missing */}
         {health && !health.hasApiKey && !demoMode && (
           <section className="notice-banner" role="region" aria-label="서버 API 키 안내">
@@ -543,20 +546,11 @@ export function App() {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={handleAddCustomStudent}
-                title="가상 학생 입력 폼 1명을 추가합니다"
-              >
-                <PlusIcon className="btn-icon" />
-                학생 추가
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost"
                 onClick={handleResetClassSample}
-                title="현재 반의 학생 데이터와 초안을 초기 샘플로 되돌립니다"
+                title="고친 입력값과 초안을 지우고 출결·숙제·시험 기록에서 다시 불러옵니다"
               >
                 <RotateCcwIcon className="btn-icon" />
-                샘플 초기화
+                기록으로 되돌리기
               </button>
               <button
                 type="button"

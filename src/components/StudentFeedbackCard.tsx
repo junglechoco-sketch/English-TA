@@ -12,6 +12,7 @@ import {
   EditIcon,
   RefreshIcon,
   RotateCcwIcon,
+  SealCheckIcon,
   SparklesIcon,
 } from './Icons';
 
@@ -98,7 +99,7 @@ export function StudentFeedbackCard({
     >
       <header className="student-card-header">
         <div className="student-identity">
-          <span className="student-index">{index + 1}</span>
+          <span className="student-index">No.{String(index + 1).padStart(2, '0')}</span>
           <div>
             <div className="student-name-row">
               <input
@@ -121,7 +122,10 @@ export function StudentFeedbackCard({
               입력값 변경됨 · 재생성 권장
             </span>
           )}
-          <span className={`status-badge ${statusMeta.className}`}>{statusMeta.label}</span>
+          <span className={`status-badge ${statusMeta.className}`}>
+            {isApproved && <SealCheckIcon className="mini-seal-icon" />}
+            {statusMeta.label}
+          </span>
         </div>
       </header>
 

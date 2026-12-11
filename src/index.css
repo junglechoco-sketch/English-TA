@@ -1,52 +1,73 @@
 :root {
-  --bg-canvas: #f4f6fb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f8fafc;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --bg-canvas: #f5efe4;
+  --bg-surface: #fffdf8;
+  --bg-cream: #faf4e8;
+  --bg-subtle: #f6efe0;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --obsidian: #1d1711;
+  --obsidian-soft: #2c2319;
 
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --primary-border: #bfdbfe;
+  --border: #e5d8bf;
+  --border-strong: #cfb88c;
+  --gold-hairline: rgba(201, 154, 62, 0.38);
 
-  --approved: #059669;
-  --approved-hover: #047857;
-  --approved-soft: #ecfdf5;
-  --approved-border: #a7f3d0;
+  --text-primary: #211a11;
+  --text-secondary: #5c4e3c;
+  --text-muted: #84735b;
 
-  --warning: #b45309;
-  --warning-soft: #fffbeb;
-  --warning-border: #fde68a;
+  --gold: #b8862d;
+  --gold-bright: #d8af56;
+  --gold-deep: #8f641b;
+  --gold-soft: #fbf3df;
+  --gold-border: #dfc07b;
 
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --danger-border: #fecaca;
+  --approved: #176b4c;
+  --approved-hover: #11543b;
+  --approved-soft: #eef8f3;
+  --approved-border: #9ad1b8;
 
-  --edited: #6d28d9;
-  --edited-soft: #f5f3ff;
-  --edited-border: #ddd6fe;
+  --warning: #a45a11;
+  --warning-soft: #fdf5e6;
+  --warning-border: #ebcb95;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-border: #fecdca;
 
-  font-family:
+  --edited: #6b4696;
+  --edited-soft: #f7f2fc;
+  --edited-border: #d8c6ee;
+
+  --shadow-sm: 0 2px 8px rgba(45, 31, 12, 0.05);
+  --shadow-md: 0 12px 32px rgba(45, 31, 12, 0.1);
+  --shadow-gold: 0 8px 24px rgba(184, 134, 45, 0.22);
+
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --font-sans:
+    'Noto Sans KR',
     'Pretendard Variable',
     'Pretendard',
     -apple-system,
     BlinkMacSystemFont,
     'Apple SD Gothic Neo',
     'Malgun Gothic',
-    'Segoe UI',
     sans-serif;
-  line-height: 1.5;
+  --font-serif:
+    'Noto Serif KR',
+    'Cormorant Garamond',
+    Georgia,
+    serif;
+  --font-display:
+    'Cormorant Garamond',
+    'Noto Serif KR',
+    Georgia,
+    serif;
+
+  font-family: var(--font-sans);
+  line-height: 1.55;
   color: var(--text-primary);
   background-color: var(--bg-canvas);
   -webkit-font-smoothing: antialiased;
@@ -60,8 +81,13 @@
 
 body {
   margin: 0;
-  background-color: var(--bg-canvas);
   color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(216, 175, 86, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(196, 150, 68, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(216, 175, 86, 0.1) 0%, transparent 50%);
+  background-attachment: fixed;
 }
 
 #root {
@@ -77,10 +103,11 @@ p {
 
 code {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 0.88em;
-  background: rgba(15, 23, 42, 0.06);
+  font-size: 0.87em;
+  background: rgba(143, 100, 27, 0.1);
+  color: var(--gold-deep);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 button,

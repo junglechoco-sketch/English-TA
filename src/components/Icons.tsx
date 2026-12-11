@@ -105,3 +105,24 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+export function MasterCrestIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z" />
+      <path d="M5 20h14" />
+      <circle cx="12" cy="4" r="1" fill="currentColor" />
+      <circle cx="3" cy="6.5" r="0.8" fill="currentColor" />
+      <circle cx="21" cy="6.5" r="0.8" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function SealCheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+

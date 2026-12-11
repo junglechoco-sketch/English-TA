@@ -24,3 +24,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 학원 데이터 (학생 개인정보 — git에 올리지 않음)
+data/
