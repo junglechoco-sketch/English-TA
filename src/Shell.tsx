@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type FormE
 import './App.css';
 import './admin.css';
 import { MasterCrestIcon, CheckIcon, AlertIcon } from './components/Icons';
-import { api, type Meta, type User } from './lib/api';
+import { api, ApiError, type Meta, type User } from './lib/api';
 import { DashboardPage } from './pages/Dashboard';
 import { StudentsPage } from './pages/Students';
 import { AttendancePage } from './pages/Attendance';
@@ -43,6 +43,7 @@ function readRoute(): string {
 
 export function Shell() {
   const [state, setState] = useState<'loading' | 'setup' | 'login' | 'ready' | 'offline'>('loading');
+  const [bootError, setBootError] = useState('');
   const [academyName, setAcademyName] = useState('더 마스터 영어학원');
   const [meta, setMeta] = useState<Meta | null>(null);
   const [route, setRoute] = useState(readRoute);
@@ -69,7 +70,8 @@ export function Shell() {
       if (!me.user) return setState('login');
       await reloadMeta();
       setState('ready');
-    } catch {
+    } catch (e) {
+      setBootError(e instanceof ApiError ? e.message : '');
       setState('offline');
     }
   }, [reloadMeta]);
@@ -101,8 +103,12 @@ export function Shell() {
     return (
       <div className="eta-center">
         <div className="eta-auth-card">
-          <h2>서버에 연결할 수 없어요</h2>
-          <p className="eta-muted">터미널에서 <code>npm run dev</code>가 실행 중인지 확인한 뒤 새로고침하세요.</p>
+          <h2>{bootError ? '서버 설정을 확인해 주세요' : '서버에 연결할 수 없어요'}</h2>
+          <p className="eta-muted">
+            {bootError || (
+              <>내 컴퓨터라면 터미널에서 <code>npm run dev</code>가 실행 중인지, Vercel이라면 배포가 끝났는지 확인한 뒤 새로고침하세요.</>
+            )}
+          </p>
           <button className="btn btn-primary" onClick={() => void boot()}>다시 시도</button>
         </div>
       </div>
